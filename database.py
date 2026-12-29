@@ -20,7 +20,6 @@ def init_db() -> None:
             schema_sql = SCHEMA_PATH.read_text(encoding="utf-8")
             conn.executescript(schema_sql)
 
-        # Ongeza admin wa mwanzo kama meza ya users haina mtu yeyote
         cursor = conn.execute("SELECT COUNT(*) AS total FROM users")
         if cursor.fetchone()["total"] == 0:
             conn.execute(
