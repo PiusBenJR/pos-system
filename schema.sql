@@ -3,7 +3,7 @@ CREATE TABLE users (
     username VARCHAR(50) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     full_name VARCHAR(100) NOT NULL,
-    role VARCHAR(20) NOT NULL DEFAULT 'cashier', -- 'admin' au 'cashier'
+    role VARCHAR(20) NOT NULL DEFAULT 'cashier',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 CREATE TABLE categories (
@@ -15,12 +15,12 @@ CREATE TABLE products (
     category_id INTEGER,
     barcode VARCHAR(50) UNIQUE,
     name VARCHAR(150) NOT NULL,
-    product_type VARCHAR(20) DEFAULT 'finished_good', -- 'finished_good' au 'raw_material'
-    unit VARCHAR(20) DEFAULT 'pcs',                   -- pcs, kg, lita, katoni
-    cost_price DECIMAL(12, 2) NOT NULL,               -- Bei ya kununulia / kuzalishia
-    selling_price DECIMAL(12, 2) NOT NULL,            -- Bei ya kuuzia
-    stock_qty DECIMAL(12, 2) DEFAULT 0,               -- Idadi iliyopo stoo
-    low_stock_alert DECIMAL(12, 2) DEFAULT 5,         -- Tahadhari ikikaribia kuisha
+    product_type VARCHAR(20) DEFAULT 'finished_good', 
+    unit VARCHAR(20) DEFAULT 'pcs',                   
+    cost_price DECIMAL(12, 2) NOT NULL,               
+    selling_price DECIMAL(12, 2) NOT NULL,           
+    stock_qty DECIMAL(12, 2) DEFAULT 0,            
+    low_stock_alert DECIMAL(12, 2) DEFAULT 5,        
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (category_id) REFERENCES categories(id)
 );
@@ -40,7 +40,7 @@ CREATE TABLE sales (
     discount DECIMAL(12, 2) DEFAULT 0,
     total_amount DECIMAL(12, 2) NOT NULL,
     amount_paid DECIMAL(12, 2) NOT NULL,
-    payment_method VARCHAR(30) DEFAULT 'Cash', -- 'Cash', 'M-Pesa', 'Tigo Pesa', 'Airtel Money', 'Bank', 'Credit'
+    payment_method VARCHAR(30) DEFAULT 'Cash',
     sale_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (customer_id) REFERENCES customers(id)
@@ -51,7 +51,7 @@ CREATE TABLE sale_items (
     product_id INTEGER NOT NULL,
     quantity DECIMAL(12, 2) NOT NULL,
     unit_price DECIMAL(12, 2) NOT NULL,
-    cost_price_at_sale DECIMAL(12, 2) NOT NULL, -- Muhimu ili kukokotoa faida halisi
+    cost_price_at_sale DECIMAL(12, 2) NOT NULL,
     line_total DECIMAL(12, 2) NOT NULL,
     FOREIGN KEY (sale_id) REFERENCES sales(id),
     FOREIGN KEY (product_id) REFERENCES products(id)
