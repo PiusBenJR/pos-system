@@ -1,4 +1,3 @@
--- 1. Watumiaji (Admin & Cashier)
 CREATE TABLE users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username VARCHAR(50) UNIQUE NOT NULL,
