@@ -17,7 +17,6 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="POS & Stoo System API", lifespan=lifespan)
 
 
-# --- Pydantic Models ---
 class ProductCreate(BaseModel):
     category_id: Optional[int] = None
     barcode: Optional[str] = None
@@ -33,8 +32,6 @@ class ProductCreate(BaseModel):
 class SaleItemInput(BaseModel):
     product_id: int
     quantity: float = Field(gt=0)
-
-
 class SaleCreate(BaseModel):
     user_id: Optional[int] = 1
     customer_id: Optional[int] = None
@@ -42,9 +39,6 @@ class SaleCreate(BaseModel):
     amount_paid: float = Field(ge=0)
     payment_method: str = "Cash"
     items: List[SaleItemInput]
-
-
-# --- Routes ---
 @app.get("/")
 def root():
     return {"status": "ok", "message": "Mfumo wa POS & Stoo unafanya kazi!"}
