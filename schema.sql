@@ -1,4 +1,4 @@
-CREATE TABLE users (
+CREATE TABLE users(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     username VARCHAR(50) UNIQUE NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
@@ -6,11 +6,11 @@ CREATE TABLE users (
     role VARCHAR(20) NOT NULL DEFAULT 'cashier',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-CREATE TABLE categories (
+CREATE TABLE categories(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(100) NOT NULL
 );
-CREATE TABLE products (
+CREATE TABLE products(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     category_id INTEGER,
     barcode VARCHAR(50) UNIQUE,
@@ -24,14 +24,14 @@ CREATE TABLE products (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (category_id) REFERENCES categories(id)
 );
-CREATE TABLE customers (
+CREATE TABLE customers(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name VARCHAR(100) NOT NULL,
     phone VARCHAR(20),
     debt_balance DECIMAL(12, 2) DEFAULT 0,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
-CREATE TABLE sales (
+CREATE TABLE sales(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     receipt_no VARCHAR(50) UNIQUE NOT NULL,
     user_id INTEGER,
@@ -45,7 +45,7 @@ CREATE TABLE sales (
     FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (customer_id) REFERENCES customers(id)
 );
-CREATE TABLE sale_items (
+CREATE TABLE sale_items(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     sale_id INTEGER NOT NULL,
     product_id INTEGER NOT NULL,
@@ -56,7 +56,7 @@ CREATE TABLE sale_items (
     FOREIGN KEY (sale_id) REFERENCES sales(id),
     FOREIGN KEY (product_id) REFERENCES products(id)
 );
-CREATE TABLE expenses (
+CREATE TABLE expenses(
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     title VARCHAR(150) NOT NULL,
     amount DECIMAL(12, 2) NOT NULL,
