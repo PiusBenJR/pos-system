@@ -99,8 +99,6 @@ def create_sale(payload: SaleCreate):
     try:
         subtotal = 0.0
         prepared_items = []
-
-        # Kagua bidhaa, bei, na stoo kabla ya kuhifadhi mauzo
         for item in payload.items:
             prod = conn.execute(
                 "SELECT * FROM products WHERE id = ?", (item.product_id,)
